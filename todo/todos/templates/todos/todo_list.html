@@ -1,0 +1,40 @@
+{% if todos %}
+<ul id="todo-list-items" style="
+  list-style: none;
+  padding: 0;
+  margin: 0;
+">
+  {% for todo in todos %}
+  <li class="todo-item">
+    <input
+      type="checkbox"
+      class="todo-check"
+      hx-post="/toggle/{{ todo.id }}/"
+      hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+      hx-target="closest .todo-item"
+      hx-swap="outerHTML"
+      {% if todo.completed %}checked{% endif %}
+      aria-label="Mark '{{ todo.title|truncatechars:30 }}' as {% if todo.completed %}incomplete{% else %}complete{% endif %}"
+    />
+    <span class="todo-text {% if todo.completed %}completed{% endif %}">
+      {{ todo.title|default:"(no title)" }}
+    </span>
+    <button
+      class="todo-delete"
+      hx-post="/delete/{{ todo.id }}/"
+      hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+      hx-target="#todo-list"
+      hx-swap="innerHTML"
+      hx-confirm="Delete this todo?"
+      aria-label="Delete '{{ todo.title|truncatechars:30 }}'"
+    >
+      ✕
+    </button>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="empty-state">
+  <p>✅ No todos yet — add one to get started!</p>
+</div>
+{% endif %}

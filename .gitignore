@@ -1,0 +1,64 @@
+---
+
+### `.gitignore`
+
+```gitignore
+# Django
+*.log
+*.pot
+*.pyc
+__pycache__/
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.env
+.venv/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Secrets & Config
+.env
+*.env
+config.json
+secrets.yml
+
+# Python
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+profile_default/
+ipython_config.py
+
+# Coverage
+htmlcov/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+
+# Distribution
+dist/
+build/
+*.egg-info/
+
+# Backup files
+*~
+.*.swp
+.*.swo
